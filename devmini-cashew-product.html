@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devmini Cashew Product | Freshly Prepared Premium Kaju Collection</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2324160e'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23f4c978' font-family='Georgia, serif' font-weight='bold'>D</text></svg>" />
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --bg-warm: #f3ece0;
+      --surface: #ffffff;
+      --espresso: #24160e;
+      --espresso-soft: #4a3528;
+      --muted: #6e5a4d;
+      --border: #e5dac9;
+      --gold: #c68628;
+      --gold-dark: #9e6718;
+      --chili: #a93822;
+      --curry: #2c5538;
+      --whatsapp: #1b8a4b;
+      --whatsapp-dark: #146c3a;
+      --shadow-sm: 0 2px 10px rgba(36, 22, 14, 0.06);
+      --shadow-md: 0 12px 30px rgba(36, 22, 14, 0.10);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Sinhala', sans-serif;
+      background-color: var(--bg);
+      color: var(--espresso);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 2rem)); margin-inline: auto; }
+
+    .top-bar {
+      background: var(--espresso);
+      color: #f6efe4;
+      font-size: 0.82rem;
+      padding: 0.5rem 0;
+    }
+    .top-bar-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem;
+    }
+    .top-bar-phone { font-weight: 600; color: #f4c978; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 248, 243, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 0;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--espresso); color: #f4c978;
+      font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-family: Georgia, serif; font-size: 1.1rem; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+
+    .main-nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.9rem; font-weight: 600; color: var(--espresso-soft); }
+    .main-nav a:hover { color: var(--gold-dark); }
+
+    .cart-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--espresso); color: #fff; border: none; border-radius: 999px;
+      padding: 0.52rem 0.95rem; font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .cart-count {
+      background: var(--gold); color: #fff; border-radius: 999px;
+      min-width: 22px; height: 22px; padding: 0 6px; font-size: 0.75rem;
+      display: inline-grid; place-items: center;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.75rem 1.35rem; border-radius: 999px; font-family: inherit;
+      font-size: 0.92rem; font-weight: 600; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--espresso); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: transparent; color: var(--espresso); border-color: var(--border); }
+    .btn-block { width: 100%; }
+
+    .hero {
+      padding: 2.8rem 0 3.2rem;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.2rem; align-items: center; }
+    .hero-eyebrow {
+      margin: 0 0 0.65rem; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dark);
+    }
+    .hero h1 {
+      margin: 0 0 0.9rem; font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12;
+    }
+    .hero h1 em { font-style: italic; color: var(--chili); }
+    .hero-lead { margin: 0 0 0.7rem; font-size: 1rem; color: var(--espresso-soft); }
+    .hero-tagline { margin: 0 0 1.4rem; font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; color: var(--curry); font-weight: 600; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.6rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.25rem 2.2rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+    .meta-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .meta-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .meta-value { font-weight: 700; font-size: 0.94rem; }
+
+    .hero-image-frame {
+      position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md);
+      background: var(--espresso);
+    }
+    .hero-image-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .hero-caption-card {
+      position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.9rem;
+      background: rgba(36, 22, 14, 0.88); color: #fff; padding: 0.7rem 0.95rem;
+      border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem;
+    }
+    .caption-title { font-weight: 700; font-size: 0.88rem; color: #f4c978; }
+    .caption-sub { font-size: 0.78rem; color: #ece3d5; }
+
+    .notice-strip { background: var(--espresso); color: #f9f3e9; padding: 0.9rem 0; font-size: 0.88rem; }
+    .notice-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.65rem 1.4rem; text-align: center; }
+    .notice-inner strong { color: #f4c978; }
+
+    .menu-section { padding: 3.5rem 0; }
+    .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.35rem; }
+    .section-eyebrow { margin: 0 0 0.3rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dark); }
+    .section-header h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(1.55rem, 2.6vw, 2.15rem); }
+    .section-sub { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .filter-btn {
+      padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--espresso-soft); font-family: inherit;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+
+    .global-weight-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem;
+      background: var(--bg-warm); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0.8rem 1.1rem; margin-bottom: 1.8rem;
+    }
+    .global-weight-label { font-size: 0.86rem; font-weight: 600; color: var(--espresso-soft); }
+    .global-weight-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .weight-pill {
+      padding: 0.34rem 0.8rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--espresso); font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .weight-pill.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.35rem; }
+    .product-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    }
+    .product-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-warm); }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; }
+    .product-tag {
+      position: absolute; top: 0.7rem; left: 0.7rem; background: rgba(36, 22, 14, 0.85);
+      color: #f4c978; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0.28rem 0.6rem; border-radius: 999px;
+    }
+    .product-body { padding: 1.1rem; display: flex; flex-direction: column; flex: 1; }
+    .product-title { margin: 0 0 0.3rem; font-family: Georgia, serif; font-size: 1.15rem; }
+    .product-desc { margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--muted); }
+    .card-weights { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; margin-bottom: 0.9rem; }
+    .card-weight-btn {
+      padding: 0.4rem 0.15rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--bg); color: var(--espresso-soft); font-family: inherit;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .card-weight-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+    .product-footer {
+      margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+      gap: 0.7rem; padding-top: 0.8rem; border-top: 1px solid var(--border);
+    }
+    .price-display { display: flex; flex-direction: column; }
+    .price-weight-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .price-amount { font-size: 1.16rem; font-weight: 700; color: var(--espresso); font-variant-numeric: tabular-nums; }
+    .add-btn {
+      padding: 0.55rem 0.95rem; border-radius: 999px; border: none;
+      background: var(--gold); color: #fff; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+
+    .price-chart-section {
+      padding: 3.2rem 0; background: var(--bg-warm);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .table-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); }
+    .price-table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 0.9rem; }
+    .price-table th, .price-table td { padding: 0.85rem 0.95rem; text-align: left; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    .price-table thead th { background: var(--espresso); color: #f9f3e9; font-size: 0.82rem; text-transform: uppercase; }
+    .price-table td:first-child { font-weight: 700; }
+
+    .contact-section { padding: 3.5rem 0; }
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr; box-shadow: var(--shadow-md);
+    }
+    .contact-info { padding: 2.2rem; }
+    .contact-info h2 { margin: 0 0 0.6rem; font-family: Georgia, serif; font-size: 1.85rem; }
+    .contact-desc { margin: 0 0 1.3rem; color: var(--muted); }
+    .contact-details { display: grid; gap: 0.85rem; margin: 0 0 1.5rem; }
+    .contact-details dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .contact-details dd { margin: 0.1rem 0 0; font-size: 1.02rem; font-weight: 700; }
+    .contact-details a { color: var(--chili); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .contact-card-visual img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+
+    .site-footer { background: var(--espresso); color: #e8ded0; padding: 1.8rem 0; font-size: 0.86rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .site-footer p { margin: 0.2rem 0 0; color: #cbbfa9; }
+    .footer-note { color: #f4c978 !important; font-weight: 600; }
+
+    .cart-backdrop { position: fixed; inset: 0; background: rgba(20, 12, 7, 0.55); z-index: 60; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100vw);
+      background: var(--surface); z-index: 70; display: flex; flex-direction: column;
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.22); transform: translateX(100%); transition: transform 0.25s ease;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer-header { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .cart-drawer-header h3 { margin: 0; font-family: Georgia, serif; font-size: 1.25rem; }
+    .cart-drawer-header p { margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--muted); }
+    .icon-close-btn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); font-size: 1.3rem; cursor: pointer; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 0.9rem 1.25rem; }
+    .cart-empty { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 0.7rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+    .cart-item-title { font-weight: 700; font-size: 0.92rem; }
+    .cart-item-meta { font-size: 0.8rem; color: var(--muted); }
+    .cart-qty-controls { display: flex; align-items: center; gap: 0.4rem; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); font-weight: 700; cursor: pointer; }
+    .cart-drawer-footer { padding: 1.1rem 1.25rem; border-top: 1px solid var(--border); background: var(--bg); }
+    .cart-total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.02rem; margin-bottom: 0.8rem; }
+    .cart-customer-note { margin-bottom: 0.8rem; }
+    .cart-customer-note label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+    .cart-customer-note input { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.86rem; }
+    .cart-actions { display: grid; gap: 0.5rem; }
+
+    .toast {
+      position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--espresso); color: #fff; padding: 0.65rem 1.15rem; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .contact-box { grid-template-columns: 1fr; }
+      .main-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Freshly Prepared &bull; Premium Whole Cashew Kernels (කජු මද) &bull; 10 Signature Flavours</span>
+      <a href="tel:+94711794215" class="top-bar-phone">Call / WhatsApp: 071-1794215</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">D</span>
+        <span class="brand-text">
+          <span class="brand-name">Devmini Cashew Product</span>
+          <span class="brand-sub">DEVMINI PRODUCT &bull; WEWAGAMA</span>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="#menu">Kaju Menu</a>
+        <a href="#price-list">Price Chart</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" id="cart-toggle-btn" class="cart-btn">
+        <span>Order Bag</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Wewagama Watta, Wewagama &bull; Kaju Collection</p>
+          <h1>Your Favourite Cashew, <em>Your Favourite Flavour.</em></h1>
+          <p class="hero-lead">Freshly prepared, hand-selected Sri Lankan whole cashew kernels (කජු මද) crafted in 10 irresistible flavours—from classic roasted and sea-salted to fiery devilled, masala curry leaf, and chocolate dipped.</p>
+          <p class="hero-tagline">Taste it. Love it. Come back for more.</p>
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn btn-primary">Explore 10 Flavours</a>
+            <a href="https://wa.me/94711794215?text=Hello%20Devmini%20Cashew%20Product!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp 071-1794215</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Available Weights</span>
+              <span class="meta-value">50g &bull; 100g &bull; 250g &bull; 500g &bull; 1kg</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Starting From</span>
+              <span class="meta-value">Rs. 390/=</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-frame">
+          <img src="images/hero.jpg" alt="Premium Sri Lankan whole cashews in brass and ceramic bowls" />
+          <div class="hero-caption-card">
+            <span class="caption-title">100% Whole Kernels (කජු මද)</span>
+            <span class="caption-sub">Freshly prepared in Wewagama</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice-strip">
+      <div class="container notice-inner">
+        <div><strong>Order කරද්දී:</strong> Flavour එක + Weight එක කියන්න.</div>
+        <div><strong>සැලකිය යුතුයි:</strong> මේ ඔක්කෝම කජු මද . කැබලි කජු වල මිලගනන් වෙනස් වෙනවා...</div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">DEVMINI CASHEW MENU</p>
+            <h2>Our 10 Signature Cashew Flavours</h2>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">All (10)</button>
+            <button type="button" class="filter-btn" data-filter="classic">Classic</button>
+            <button type="button" class="filter-btn" data-filter="savoury">Spiced &amp; Savoury</button>
+            <button type="button" class="filter-btn" data-filter="sweet">Sweet</button>
+          </div>
+        </div>
+
+        <div class="global-weight-bar">
+          <span class="global-weight-label">Quick-switch all pack sizes:</span>
+          <div class="global-weight-pills">
+            <button type="button" class="weight-pill" data-global-weight="50g">50g</button>
+            <button type="button" class="weight-pill active" data-global-weight="100g">100g</button>
+            <button type="button" class="weight-pill" data-global-weight="250g">250g</button>
+            <button type="button" class="weight-pill" data-global-weight="500g">500g</button>
+            <button type="button" class="weight-pill" data-global-weight="1kg">1kg</button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="price-chart-section" id="price-list">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">COMPLETE RATE CARD</p>
+            <h2>Full Cashew Price List (LKR)</h2>
+            <p class="section-sub">All prices below are for whole cashew kernels (කජු මද). Contact us for cashew pieces (කැබලි කජු) rates.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr><th>Flavour</th><th>50g</th><th>100g</th><th>250g</th><th>500g</th><th>1kg</th></tr>
+            </thead>
+            <tbody id="price-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-box">
+        <div class="contact-info">
+          <p class="section-eyebrow">VISIT OR MESSAGE US</p>
+          <h2>Devmini Cashew Product</h2>
+          <p class="contact-desc">Ready to order or need custom gift packs &amp; cashew pieces (කැබලි කජු) rates? Reach out directly via WhatsApp or telephone.</p>
+          <dl class="contact-details">
+            <div><dt>Address</dt><dd>Wewagama Watta, Wewagama</dd></div>
+            <div><dt>WhatsApp &amp; Telephone</dt><dd><a href="tel:+94711794215">071-1794215</a></dd></div>
+            <div><dt>Available Pack Sizes</dt><dd>50g | 100g | 250g | 500g | 1kg</dd></div>
+          </dl>
+          <div class="contact-actions">
+            <a href="https://wa.me/94711794215?text=Hello%20Devmini%20Cashew%20Product!%20I%20would%20like%20to%20inquire%20about%20cashews." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            <a href="tel:+94711794215" class="btn btn-outline">Call 071-1794215</a>
+          </div>
+        </div>
+        <div class="contact-card-visual">
+          <img src="images/masala-curry.jpg" alt="Devmini Cashew Product spiced cashews with curry leaves" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Devmini Cashew Product (DEVMINI PRODUCT)</strong>
+        <p>Wewagama Watta, Wewagama &bull; Tel / WhatsApp: 071-1794215</p>
+      </div>
+      <p class="footer-note">මේ ඔක්කෝම කජු මද . කැබලි කජු වල මිලගනන් වෙනස් වෙනවා...</p>
+    </div>
+  </footer>
+
+  <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <div><h3>Your Order Bag</h3><p>Order කරද්දී: Flavour එක + Weight එක</p></div>
+      <button type="button" id="cart-close-btn" class="icon-close-btn">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row"><span>Estimated Total</span><strong id="cart-total">Rs. 0/=</strong></div>
+      <div class="cart-customer-note">
+        <label for="customer-note-input">Delivery / Pickup Note (Optional)</label>
+        <input id="customer-note-input" type="text" placeholder="Your name or delivery address..." />
+      </div>
+      <div class="cart-actions">
+        <a id="whatsapp-order-link" href="https://wa.me/94711794215" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">Send Order via WhatsApp</a>
+        <button type="button" id="copy-order-btn" class="btn btn-outline btn-block">Copy Order Text</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WEIGHTS = ["50g", "100g", "250g", "500g", "1kg"];
+    const CASHEW_MENU = [
+      { id: "raw", name: "Raw Cashew", category: "classic", badge: "Natural Whole", image: "images/raw.jpg", desc: "Pure, creamy, unroasted whole cashew kernels—ideal for cooking or natural snacking.", prices: { "50g": 390, "100g": 790, "250g": 2100, "500g": 3500, "1kg": 6100 } },
+      { id: "roasted", name: "Roasted Cashew", category: "classic", badge: "Best Seller", image: "images/roasted.jpg", desc: "Slow-roasted to a rich golden crunch that brings out the buttery aroma of Sri Lankan kaju.", prices: { "50g": 490, "100g": 990, "250g": 2050, "500g": 3500, "1kg": 6700 } },
+      { id: "sugar-coated", name: "Sugar Coated Cashew", category: "sweet", badge: "Sweet Crunch", image: "images/sugar-coated.jpg", desc: "Whole roasted cashews wrapped in a crisp, glossy caramelized sugar glaze.", prices: { "50g": 490, "100g": 990, "250g": 2050, "500g": 3500, "1kg": 6700 } },
+      { id: "salty", name: "Salty Cashew", category: "classic", badge: "Classic Favourite", image: "images/salty.jpg", desc: "Lightly toasted whole kernels finished with a balanced dusting of fine sea salt.", prices: { "50g": 490, "100g": 990, "250g": 2050, "500g": 3500, "1kg": 6700 } },
+      { id: "garlic", name: "Garlic Flavoured Cashew", category: "savoury", badge: "Aromatic", image: "images/garlic.jpg", desc: "Golden cashews infused with fragrant roasted garlic and savoury herb notes.", prices: { "50g": 400, "100g": 850, "250g": 2000, "500g": 3200, "1kg": 6500 } },
+      { id: "oven-roasted", name: "Oven Roasted Cashew", category: "classic", badge: "Dry Roasted", image: "images/oven-roasted.jpg", desc: "Clean, oil-free oven roasting for a crisp snap and wholesome toasted flavour.", prices: { "50g": 400, "100g": 850, "250g": 2000, "500g": 3200, "1kg": 6500 } },
+      { id: "pepper-mix", name: "Pepper Mix Cashew", category: "savoury", badge: "Bold Spice", image: "images/pepper-mix.jpg", desc: "Tossed with freshly cracked Ceylon black pepper and warm spices for a zesty kick.", prices: { "50g": 400, "100g": 850, "250g": 2000, "500g": 3200, "1kg": 6500 } },
+      { id: "devilled", name: "Devilled Cashew", category: "savoury", badge: "Sri Lankan Hot", image: "images/devilled.jpg", desc: "Fiery, tangy Sri Lankan devilled glaze with crushed chili—made for spice lovers.", prices: { "50g": 420, "100g": 890, "250g": 2100, "500g": 3300, "1kg": 6600 } },
+      { id: "chocolate-dipped", name: "Chocolate Dipped Cashew", category: "sweet", badge: "Indulgent", image: "images/chocolate-dipped.jpg", desc: "Crunchy roasted whole cashews coated in smooth, rich chocolate.", prices: { "50g": 450, "100g": 950, "250g": 2250, "500g": 3400, "1kg": 6700 } },
+      { id: "masala-curry", name: "Masala & Curry Leaves Cashew", category: "savoury", badge: "Island Special", image: "images/masala-curry.jpg", desc: "Fragrant roasted masala spices paired with crispy Sri Lankan curry leaves.", prices: { "50g": 450, "100g": 950, "250g": 2250, "500g": 3400, "1kg": 6700 } }
+    ];
+
+    const state = {
+      filter: "all",
+      selectedWeights: Object.fromEntries(CASHEW_MENU.map((i) => [i.id, "100g"])),
+      cart: []
+    };
+
+    const productGrid = document.getElementById("product-grid");
+    const priceTableBody = document.getElementById("price-table-body");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartTotalEl = document.getElementById("cart-total");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartBackdrop = document.getElementById("cart-backdrop");
+    const whatsappOrderLink = document.getElementById("whatsapp-order-link");
+    const customerNoteInput = document.getElementById("customer-note-input");
+    const toastEl = document.getElementById("toast");
+
+    const formatRs = (n) => `Rs. ${n.toLocaleString("en-US")}/=`;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function renderProducts() {
+      const items = state.filter === "all" ? CASHEW_MENU : CASHEW_MENU.filter((i) => i.category === state.filter);
+      productGrid.innerHTML = items.map((item) => {
+        const w = state.selectedWeights[item.id];
+        const p = item.prices[w];
+        const btns = WEIGHTS.map((wt) => `<button type="button" class="card-weight-btn ${wt === w ? "active" : ""}" data-product-id="${item.id}" data-weight="${wt}">${wt}</button>`).join("");
+        return `
+          <article class="product-card">
+            <div class="product-media">
+              <img src="${item.image}" alt="${item.name}" />
+              <span class="product-tag">${item.badge}</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${item.name}</h3>
+              <p class="product-desc">${item.desc}</p>
+              <div class="card-weights">${btns}</div>
+              <div class="product-footer">
+                <div class="price-display">
+                  <span class="price-weight-label">${w} Pack</span>
+                  <span class="price-amount">${formatRs(p)}</span>
+                </div>
+                <button type="button" class="add-btn" data-add-id="${item.id}">+ Add to Order</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function renderPriceTable() {
+      priceTableBody.innerHTML = CASHEW_MENU.map((i) => `
+        <tr>
+          <td>${i.name}</td>
+          <td>${formatRs(i.prices["50g"])}</td>
+          <td>${formatRs(i.prices["100g"])}</td>
+          <td>${formatRs(i.prices["250g"])}</td>
+          <td>${formatRs(i.prices["500g"])}</td>
+          <td>${formatRs(i.prices["1kg"])}</td>
+        </tr>`).join("");
+    }
+
+    function buildOrderMessage() {
+      if (!state.cart.length) return "Hello Devmini Cashew Product! I would like to inquire about your cashew menu.";
+      let total = 0;
+      const lines = ["Hello Devmini Cashew Product! I would like to order:", ""];
+      state.cart.forEach((e, i) => {
+        const sub = e.price * e.qty;
+        total += sub;
+        lines.push(`${i + 1}. ${e.name} — ${e.weight} × ${e.qty} (${formatRs(sub)})`);
+      });
+      lines.push("", `Estimated Total: ${formatRs(total)}`);
+      if (customerNoteInput.value.trim()) lines.push(`Note / Address: ${customerNoteInput.value.trim()}`);
+      return lines.join("\n");
+    }
+
+    function renderCart() {
+      cartCountEl.textContent = String(state.cart.reduce((s, i) => s + i.qty, 0));
+      cartTotalEl.textContent = formatRs(state.cart.reduce((s, i) => s + i.price * i.qty, 0));
+      cartItemsEl.innerHTML = state.cart.length
+        ? state.cart.map((e, idx) => `
+            <div class="cart-item">
+              <div><div class="cart-item-title">${e.name}</div><div class="cart-item-meta">${e.weight} &bull; ${formatRs(e.price)} each</div></div>
+              <div class="cart-qty-controls">
+                <button type="button" class="qty-btn" data-qty-delta="-1" data-cart-idx="${idx}">&minus;</button>
+                <span>${e.qty}</span>
+                <button type="button" class="qty-btn" data-qty-delta="1" data-cart-idx="${idx}">+</button>
+              </div>
+            </div>`).join("")
+        : `<div class="cart-empty"><p>Your order bag is empty.</p><p>Select a flavour and pack weight (50g – 1kg) to add cashews.</p></div>`;
+      whatsappOrderLink.href = `https://wa.me/94711794215?text=${encodeURIComponent(buildOrderMessage())}`;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      state.filter = b.dataset.filter;
+      renderProducts();
+    }));
+
+    document.querySelectorAll("[data-global-weight]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-global-weight]").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      Object.keys(state.selectedWeights).forEach((k) => { state.selectedWeights[k] = b.dataset.globalWeight; });
+      renderProducts();
+    }));
+
+    productGrid.addEventListener("click", (e) => {
+      const wb = e.target.closest("[data-weight]");
+      if (wb) { state.selectedWeights[wb.dataset.productId] = wb.dataset.weight; renderProducts(); return; }
+      const ab = e.target.closest("[data-add-id]");
+      if (ab) {
+        const p = CASHEW_MENU.find((x) => x.id === ab.dataset.addId);
+        const w = state.selectedWeights[p.id];
+        const ex = state.cart.find((c) => c.id === p.id && c.weight === w);
+        if (ex) ex.qty += 1; else state.cart.push({ id: p.id, name: p.name, weight: w, price: p.prices[w], qty: 1 });
+        renderCart();
+        showToast(`Added ${p.name} (${w})`);
+      }
+    });
+
+    cartItemsEl.addEventListener("click", (e) => {
+      const qb = e.target.closest("[data-qty-delta]");
+      if (!qb) return;
+      const idx = Number(qb.dataset.cartIdx);
+      state.cart[idx].qty += Number(qb.dataset.qtyDelta);
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      renderCart();
+    });
+
+    document.getElementById("cart-toggle-btn").addEventListener("click", () => { cartBackdrop.hidden = false; cartDrawer.classList.add("open"); });
+    const closeCart = () => { cartDrawer.classList.remove("open"); cartBackdrop.hidden = true; };
+    document.getElementById("cart-close-btn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+    customerNoteInput.addEventListener("input", renderCart);
+    document.getElementById("copy-order-btn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(buildOrderMessage()); showToast("Order text copied!"); } catch { showToast("Ready for WhatsApp!"); }
+    });
+
+    renderProducts(); renderPriceTable(); renderCart();
+  </script>
+</body>
+</html>
